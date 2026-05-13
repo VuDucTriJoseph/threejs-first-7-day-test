@@ -31,6 +31,10 @@ rgbeLoader.load("/christmas_photo_studio_04_1k.hdr", (environmentMap) => {
   scene.environment = environmentMap;
 });
 
+const fogColor = "#eeeeee";
+// scene.background = new THREE.Color(fogColor);
+scene.fog = new THREE.FogExp2(fogColor, 0);
+
 const plane = new THREE.Mesh(
   new THREE.PlaneGeometry(10, 10),
   new THREE.MeshStandardMaterial({ color: 0x444444 }),
@@ -39,10 +43,6 @@ plane.rotation.x = -Math.PI * 0.5;
 plane.position.y = -1;
 plane.receiveShadow = true;
 scene.add(plane);
-
-const fogColor = "#eeeeee";
-// scene.background = new THREE.Color(fogColor);
-scene.fog = new THREE.FogExp2(fogColor, 0.1);
 
 const geometry = new THREE.SphereGeometry(1, 128, 128);
 
